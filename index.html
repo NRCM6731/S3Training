@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>My Todo List</h1>
+<input id="myInput" placeholder="Type task here">
+<button onclick="addTask()">Add</button>
+<ul id="myList"></ul>
+<script>
+let tasks = [];
+function addTask() {
+  let input = document.getElementById("myInput");
+  let word = input.value;
+  if (word === "") {
+    alert("Please type something");
+    return;
+  }
+  tasks.push(word);
+  input.value = "";
+  showList();
+}
+function showList() {
+  let list = document.getElementById("myList");
+  list.innerHTML = "";
+  for (let i = 0; i < tasks.length; i++) {
+    let li = document.createElement("li");
+    li.innerText = tasks[i];
+    li.onclick = function() {
+      li.style.textDecoration = "line-through";
+    };
+    let btn = document.createElement("button");
+    btn.innerText = " Delete ";
+    btn.onclick = function() {
+      tasks.splice(i, 1);
+      showList();
+    };
+    li.appendChild(btn);
+    list.appendChild(li);
+  }
+  localStorage.setItem("myTasks", JSON.stringify(tasks));
+}
+let old = localStorage.getItem("myTasks");
+if (old) {
+  tasks = JSON.parse(old);
+  showList();
+}
+</script>
+</body>
+</html>
